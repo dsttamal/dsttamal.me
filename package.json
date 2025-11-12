@@ -1,0 +1,62 @@
+{
+  "name": "dst-portfolio",
+  "version": "1.0.0",
+  "description": "Personal portfolio website for Deabashis Sarker Tamal",
+  "main": "index.html",
+  "scripts": {
+    "start": "node init && npx http-server . -p 8000 -c-1 --cors -o",
+    "dev": "node init && npx live-server --port=8000 --cors --open=/",
+    "serve": "python -m http.server 8000",
+    "build": "node init && echo 'Portfolio is ready for deployment'",
+    "test": "npx lighthouse http://localhost:8000 --output-path=./lighthouse-report.html --view",
+    "lint:html": "npx htmlhint index.html",
+    "lint:css": "npx stylelint css/*.css",
+    "optimize": "npx imagemin-cli assets/*.{jpg,png,svg} --out-dir=assets/optimized/",
+    "deploy:netlify": "npx netlify-cli deploy --prod --dir=.",
+    "deploy:vercel": "npx vercel --prod",
+    "pwa:test": "npx lighthouse http://localhost:8000 --preset=desktop --output-path=./pwa-report.html --view --only-categories=pwa"
+  },
+  "keywords": [
+    "portfolio",
+    "personal-website",
+    "iot",
+    "robotics",
+    "ai",
+    "full-stack",
+    "developer",
+    "bangladesh",
+    "pwa",
+    "responsive"
+  ],
+  "author": {
+    "name": "Deabashis Sarker Tamal",
+    "email": "me@dsttamal.me",
+    "url": "https://dsttamal.me"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dsttamal/portfolio.git"
+  },
+  "homepage": "https://dsttamal.me",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2",
+    "lighthouse": "^10.4.0",
+    "htmlhint": "^1.1.4",
+    "stylelint": "^15.10.3",
+    "imagemin-cli": "^7.0.0",
+    "netlify-cli": "^16.9.0",
+    "vercel": "^32.4.1"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ],
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  }
+}
