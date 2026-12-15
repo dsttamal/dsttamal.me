@@ -4,10 +4,10 @@
   "description": "Personal portfolio website for Deabashis Sarker Tamal",
   "main": "index.html",
   "scripts": {
-    "start": "npx http-server . -p 8000 -c-1 --cors -o",
-    "dev": "npx live-server --port=8000 --cors --open=/",
+    "start": "node init && npx http-server . -p 8000 -c-1 --cors -o",
+    "dev": "node init && npx live-server --port=8000 --cors --open=/",
     "serve": "python -m http.server 8000",
-    "build": "echo 'Portfolio is ready for deployment'",
+    "build": "node init && echo 'Portfolio is ready for deployment'",
     "test": "npx lighthouse http://localhost:8000 --output-path=./lighthouse-report.html --view",
     "lint:html": "npx htmlhint index.html",
     "lint:css": "npx stylelint css/*.css",
